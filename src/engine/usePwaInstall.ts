@@ -18,7 +18,10 @@ export function usePwaInstall() {
     setIsInstalled(standalone);
 
     const ua = window.navigator.userAgent.toLowerCase();
-    const iosDevice = /iphone|ipad|ipod/.test(ua) && !('MSStream' in window);
+    const isIpadDesktopUa =
+      navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+    const iosDevice =
+      (/iphone|ipad|ipod/.test(ua) || isIpadDesktopUa) && !('MSStream' in window);
     setIsIos(iosDevice);
 
     const onBeforeInstall = (e: Event) => {

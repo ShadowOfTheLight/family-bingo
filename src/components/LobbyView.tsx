@@ -7,6 +7,8 @@ import {
   Pencil,
   Play,
   Plus,
+  PlusSquare,
+  Share,
   Sparkles,
   Sun,
   Ticket,
@@ -287,28 +289,21 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
             <strong>Install on your phone</strong>
             <span>Full-screen app with offline cards & zero browser bars</span>
           </div>
-          {canPromptInstall ? (
-            <button type="button" className="btn btn--sm btn--primary" onClick={onInstallPwa}>
-              <Download size={16} />
-              <span>Install</span>
-            </button>
-          ) : (
-            <button
-              type="button"
-              className="btn btn--sm btn--secondary"
-              onClick={() => setShowIosGuide((v) => !v)}
-            >
-              <span>How to Add</span>
-            </button>
-          )}
+          <button
+            type="button"
+            className="btn btn--sm btn--primary"
+            onClick={() => {
+              if (canPromptInstall) {
+                onInstallPwa();
+              } else {
+                setShowIosGuide(true);
+              }
+            }}
+          >
+            <Download size={16} />
+            <span>Install</span>
+          </button>
         </section>
-      )}
-
-      {showIosGuide && (
-        <div className="ios-guide-box">
-          On iPhone/iPad Safari, tap the <strong>Share</strong> icon at the bottom of your screen,
-          then choose <strong>Add to Home Screen</strong>.
-        </div>
       )}
 
       <div className="segmented-tabs" role="tablist" aria-label="Choose your role">
@@ -740,6 +735,75 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
           onSave={handleSaveCustomTheme}
           onClose={() => setShowCustomThemeModal(false)}
         />
+      )}
+
+      {showIosGuide && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Install Family Bingo Night on iPhone or iPad"
+        >
+          <div className="modal-sheet">
+            <div className="modal-header">
+              <div className="modal-title-row">
+                <Download size={20} className="text-emerald" />
+                <div>
+                  <h3>Install on iPhone / iPad</h3>
+                  <p className="modal-subtitle">
+                    Apple Safari installs web apps via the Share menu
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={() => setShowIosGuide(false)}
+                aria-label="Close"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <ol className="ios-steps-list">
+              <li>
+                <span className="ios-step-icon">
+                  <Share size={18} />
+                </span>
+                <div>
+                  <strong>1. Tap the Share button</strong>
+                  <small>The square-with-arrow icon in Safari’s bottom bar</small>
+                </div>
+              </li>
+              <li>
+                <span className="ios-step-icon">
+                  <PlusSquare size={18} />
+                </span>
+                <div>
+                  <strong>2. Tap “Add to Home Screen”</strong>
+                  <small>Scroll down in the Share sheet if you don’t see it right away</small>
+                </div>
+              </li>
+              <li>
+                <span className="ios-step-icon">
+                  <Sparkles size={18} />
+                </span>
+                <div>
+                  <strong>3. Tap “Add” in the top-right</strong>
+                  <small>Family Bingo Night will open full-screen and work offline</small>
+                </div>
+              </li>
+            </ol>
+
+            <button
+              type="button"
+              className="btn btn--primary btn--full"
+              onClick={() => setShowIosGuide(false)}
+            >
+              Got It
+            </button>
+          </div>
+        </div>
       )}
     </div>
   );
