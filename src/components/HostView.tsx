@@ -647,28 +647,7 @@ export const HostView: React.FC<HostViewProps> = ({
                     ? `Master Board (1–${activeMaxNumber})`
                     : `${activeThemePack.name} Board`}
                 </strong>
-                {session.mode === 'classic75' && (
-              <div className="host-theme-switcher">
-                <span className="host-theme-switcher__label">Ball Range:</span>
-                <div className="host-range-pills">
-                  {[75, 90, 100].map((n) => (
-                    <button
-                      key={n}
-                      type="button"
-                      className={`speed-pill ${activeMaxNumber === n ? 'is-selected' : ''}`}
-                      onClick={() => handleSwitchMaxNumber(n)}
-                    >
-                      1–{n}
-                    </button>
-                  ))}
-                  {![75, 90, 100].includes(activeMaxNumber) && (
-                    <span className="speed-pill is-selected">1–{activeMaxNumber}</span>
-                  )}
-                </div>
-              </div>
-            )}
-
-            {session.mode === 'familyTheme' && (
+                {session.mode === 'familyTheme' && (
                   <small className="master-board-sub">
                     {activeCalled.length === 0
                       ? 'Highlighted as prompts are drawn'
