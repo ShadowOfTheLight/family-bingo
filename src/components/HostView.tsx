@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   BellRing,
   Dices,
+  Heart,
   Megaphone,
   Moon,
   Pause,
@@ -782,6 +783,11 @@ export const HostView: React.FC<HostViewProps> = ({
           />
         </main>
       )}
+
+      <footer className="made-with-love made-with-love--compact">
+        Made with <Heart size={13} fill="#E63946" color="#E63946" aria-hidden="true" /> love by{' '}
+        <strong>Vimal</strong>
+      </footer>
 
       {showCustomPatternModal && (
         <CustomPatternModal

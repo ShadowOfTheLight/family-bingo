@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   Download,
+  Heart,
   Megaphone,
   Minus,
   Moon,
@@ -704,7 +705,11 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
       </section>
 
       <footer className="lobby-footer">
-        Works offline on iOS & Android • Every card has a 4-letter verification code
+        <span>Works offline on iOS & Android • Every card has a 4-letter verification code</span>
+        <span className="made-with-love">
+          Made with <Heart size={14} fill="#E63946" color="#E63946" aria-hidden="true" /> love by{' '}
+          <strong>Vimal</strong>
+        </span>
       </footer>
 
       {showPatternModal && (

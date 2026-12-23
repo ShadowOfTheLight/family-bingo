@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
+  Heart,
   History,
   Moon,
   Pause,
@@ -679,6 +680,11 @@ export const PlayerView: React.FC<PlayerViewProps> = ({
           <Trophy size={20} />
           <span>{activeEval?.isWin ? 'SHOUT BINGO!' : 'Call / Check BINGO'}</span>
         </button>
+
+        <div className="made-with-love made-with-love--compact">
+          Made with <Heart size={13} fill="#E63946" color="#E63946" aria-hidden="true" /> love by{' '}
+          <strong>Vimal</strong>
+        </div>
       </footer>
 
       {showCustomPatternModal && (
