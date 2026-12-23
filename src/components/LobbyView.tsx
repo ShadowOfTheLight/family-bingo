@@ -331,39 +331,41 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
       </div>
 
       <section className="setup-card">
-        <div className="field-group">
-          <label className="field-label" htmlFor="player-name-input">
-            Your Name
-          </label>
-          <input
-            id="player-name-input"
-            type="text"
-            className="text-input"
-            placeholder="e.g. Maya, Grandpa Joe..."
-            value={playerName}
-            onChange={(e) => setPlayerName(e.target.value)}
-            maxLength={20}
-          />
-        </div>
-
-        {activeTab === 'play' && (
+        <div className={activeTab === 'play' ? 'lobby-identity-row' : ''}>
           <div className="field-group">
-            <label className="field-label" htmlFor="room-code-input">
-              Room Code <span className="field-optional">(optional — leave blank for offline play)</span>
+            <label className="field-label" htmlFor="player-name-input">
+              Your Name
             </label>
             <input
-              id="room-code-input"
+              id="player-name-input"
               type="text"
-              className="text-input text-input--code"
-              placeholder="e.g. K7M4"
-              value={roomCode}
-              onChange={(e) => setRoomCode(normalizeCode(e.target.value))}
-              maxLength={6}
-              autoCapitalize="characters"
-              autoComplete="off"
+              className="text-input"
+              placeholder="e.g. Maya, Grandpa Joe..."
+              value={playerName}
+              onChange={(e) => setPlayerName(e.target.value)}
+              maxLength={20}
             />
           </div>
-        )}
+
+          {activeTab === 'play' && (
+            <div className="field-group">
+              <label className="field-label" htmlFor="room-code-input">
+                Room Code <span className="field-optional">(optional — blank for offline)</span>
+              </label>
+              <input
+                id="room-code-input"
+                type="text"
+                className="text-input text-input--code"
+                placeholder="e.g. K7M4"
+                value={roomCode}
+                onChange={(e) => setRoomCode(normalizeCode(e.target.value))}
+                maxLength={6}
+                autoCapitalize="characters"
+                autoComplete="off"
+              />
+            </div>
+          )}
+        </div>
 
         <div className="field-group">
           <span className="field-label">Game Style</span>
@@ -707,7 +709,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
       <footer className="lobby-footer">
         <span>Works offline on iOS & Android • Every card has a 4-letter verification code</span>
         <span className="made-with-love">
-          Made with <Heart size={14} fill="#E63946" color="#E63946" aria-hidden="true" /> love by{' '}
+          Made with <Heart size={14} fill="#E63946" color="#E63946" aria-hidden="true" /> by{' '}
           <strong>Vimal</strong>
         </span>
       </footer>

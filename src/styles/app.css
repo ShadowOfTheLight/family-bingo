@@ -2435,3 +2435,132 @@ select:focus-visible {
   font-size: 0.76rem;
   padding-top: 2px;
 }
+
+/* ============================================================================
+   Fluid Tablet & Desktop Responsive Layouts
+   ============================================================================ */
+
+.lobby-identity-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.host-caller-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 720px) {
+  .lobby-page {
+    max-width: 820px;
+    padding: 24px 28px 36px;
+    gap: 18px;
+  }
+
+  .hero-title {
+    font-size: 2.35rem;
+  }
+
+  .hero-subtitle {
+    max-width: 520px;
+    font-size: 1rem;
+  }
+
+  .setup-card {
+    padding: 24px 26px;
+    gap: 20px;
+  }
+
+  .lobby-identity-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .theme-pack-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .pattern-picker-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .launch-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .launch-actions:has(> :only-child) {
+    grid-template-columns: 1fr;
+  }
+
+  .game-screen {
+    max-width: 720px;
+    padding: 18px 24px 28px;
+    gap: 14px;
+  }
+
+  .card-stage {
+    align-items: center;
+  }
+
+  .card-stage .bingo-card-shell {
+    width: 100%;
+    max-width: 520px;
+  }
+
+  .host-playalong-stage .bingo-card-shell {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lobby-page {
+    max-width: 960px;
+  }
+
+  .pattern-picker-grid {
+    grid-template-columns: repeat(7, 1fr);
+  }
+
+  .game-screen--host {
+    max-width: 1180px;
+    padding: 20px 32px 32px;
+  }
+
+  .game-screen--host .host-main {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .game-screen--host .host-caller-col {
+    position: sticky;
+    top: 16px;
+  }
+
+  .game-screen--host .master-row__nums {
+    grid-template-columns: repeat(10, 1fr);
+    gap: 6px;
+  }
+
+  .game-screen--host .master-num {
+    height: 32px;
+    font-size: 0.88rem;
+  }
+
+  .game-screen--host .master-row__letter {
+    min-height: 70px;
+    font-size: 1.05rem;
+  }
+
+  .game-screen--host .theme-master-chip {
+    font-size: 0.86rem;
+    padding: 7px 13px;
+  }
+}

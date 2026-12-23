@@ -682,7 +682,7 @@ export const PlayerView: React.FC<PlayerViewProps> = ({
         </button>
 
         <div className="made-with-love made-with-love--compact">
-          Made with <Heart size={13} fill="#E63946" color="#E63946" aria-hidden="true" /> love by{' '}
+          Made with <Heart size={13} fill="#E63946" color="#E63946" aria-hidden="true" /> by{' '}
           <strong>Vimal</strong>
         </div>
       </footer>

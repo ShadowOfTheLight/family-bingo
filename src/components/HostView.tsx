@@ -326,7 +326,7 @@ export const HostView: React.FC<HostViewProps> = ({
   };
 
   return (
-    <div className="game-screen">
+    <div className="game-screen game-screen--host">
       <header className="game-topbar">
         <button type="button" className="icon-btn" onClick={onExit} aria-label="Back to lobby">
           <ArrowLeft size={20} />
@@ -431,7 +431,8 @@ export const HostView: React.FC<HostViewProps> = ({
 
       {hostTab === 'caller' ? (
         <main className="host-main">
-          {/* Big Ball Reveal Stage */}
+          <div className="host-caller-col">
+            {/* Big Ball Reveal Stage */}
           <section className="caller-hero-card">
             <div className="caller-hero-top">
               <div className="caller-count-badge">
@@ -635,6 +636,7 @@ export const HostView: React.FC<HostViewProps> = ({
               </div>
             </section>
           )}
+          </div>
 
           {/* Full Master Board */}
           <section className="master-board-card">
@@ -785,7 +787,7 @@ export const HostView: React.FC<HostViewProps> = ({
       )}
 
       <footer className="made-with-love made-with-love--compact">
-        Made with <Heart size={13} fill="#E63946" color="#E63946" aria-hidden="true" /> love by{' '}
+        Made with <Heart size={13} fill="#E63946" color="#E63946" aria-hidden="true" /> by{' '}
         <strong>Vimal</strong>
       </footer>
 
